@@ -1,6 +1,7 @@
 # Sentiment Analyzer (IMDB)
 
 Python FastAPI sentiment analysis project using Naive Bayes and CountVectorizer.
+This repo includes a **small demo dataset** so you can try it out immediately.
 
 ---
 
@@ -11,11 +12,11 @@ sentiment-analyzer/
 │── app.py
 │── requirements.txt
 │── sample_dataset/
-
+│── README.md
 - `sample_dataset/` contains a small demo dataset (2-5 reviews per class).
 - For the full IMDB dataset: download it from [Stanford IMDB Sentiment Dataset](https://ai.stanford.edu/~amaas/data/sentiment/) and place it in a `dataset/` folder with the same structure.
 
-dataset/
+sample_dataset/
 │── train/
 │ ├── pos/
 │ └── neg/
@@ -46,9 +47,12 @@ pip install -r requirements.txt
 
 python train.py
 
-5. Run the FastAPI server:
+5. ✅ Testing
+
+Run the test script to see predictions:
+
+6. Run the FastAPI server:
 
 uvicorn app:app --reload
 
-Open http://127.0.0.1:8000/docs
- for interactive API docs.
+Open http://127.0.0.1:8000/docs for interactive API docs.

@@ -4,10 +4,17 @@ import pandas as pd
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
 import pickle
+import sys
 
-# Demo dataset folder
+# Dataset folder (relative path)
 dataset_folder = "sample_dataset"
 train_folder = os.path.join(dataset_folder, "train")
+
+# Check if dataset exists
+if not os.path.exists(train_folder):
+    print(f"❌ Train folder not found: {train_folder}")
+    print("Please make sure 'sample_dataset/train/pos' and 'sample_dataset/train/neg' exist.")
+    sys.exit()
 
 texts = []
 labels = []
@@ -21,7 +28,7 @@ for sentiment in ["pos", "neg"]:
             labels.append(sentiment)
 
 df_train = pd.DataFrame({"text": texts, "label": labels})
-print(f"Učitano {len(df_train)} recenzija")
+print(f"Loaded {len(df_train)} reviews")
 
 vectorizer = CountVectorizer()
 X_train_vec = vectorizer.fit_transform(df_train["text"])
@@ -34,4 +41,4 @@ with open("model.pkl", "wb") as f:
 with open("vectorizer.pkl", "wb") as f:
     pickle.dump(vectorizer, f)
 
-print("✅ Model trained and saved.")
+print("✅ Model trained and saved")

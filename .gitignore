@@ -1,15 +1,26 @@
-# Byte-compiled / cache
+# Python cache
 __pycache__/
 *.py[cod]
 
 # Virtual environment
 venv/
-.env/
+.venv/
+
+# Model files
+model.pkl
+vectorizer.pkl
+
+# Dataset (optional: if using large IMDB dataset)
+dataset/
+sample_dataset/
 
 # OS files
 .DS_Store
 Thumbs.db
 
-# Model files (opciono)
-*.pkl
+# PyCharm
+.idea/
+*.iml
 
+# Logs
+*.log
